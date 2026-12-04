@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sali · הסל הכי זול שקרוב אלייך</title>
+  <meta name="description" content="בונים רשימת קניות ורואים באיזה סופר קרוב היא הכי זולה, עם התראה כשמוצר יורד במחיר. לפי נתוני חוק שקיפות המחירים.">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#FFB4A2">
+  <meta property="og:title" content="Sali · הסל הכי זול שקרוב אלייך">
+  <meta property="og:description" content="השוואת סל קניות בין סופרמרקטים, עם התראות על ירידות מחיר.">
+  <meta property="og:image" content="https://noyaadivi.github.io/sali/social-preview.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    // theme, accessibility and language before the first paint, so nothing flashes
+    try {
+      const p = JSON.parse(localStorage.getItem('sali-prefs') || '{}');
+      const r = document.documentElement;
+      if (p.theme) r.dataset.theme = p.theme;
+      for (const k of ['contrast', 'still', 'links', 'plain']) if (p[k]) r.classList.add('a11y-' + k);
+      if (p.size) r.style.setProperty('--scale', p.size);
+      if (p.lang === 'en') { r.lang = 'en'; r.dir = 'ltr'; }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <noscript>Sali צריך JavaScript כדי לעבוד.</noscript>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
