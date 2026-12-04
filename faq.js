@@ -1,0 +1,17 @@
+window.NOYA_FAQ = {
+  title: { he: 'יש שאלה על Sali? יש תשובה', en: 'Questions about Sali? Answered' },
+  topics: [
+    { id: 'start', icon: '🛒', he: 'התחלה', en: 'Getting started' },
+    { id: 'prices', icon: '⚖️', he: 'מחירים', en: 'Prices' },
+    { id: 'data', icon: '🔒', he: 'נתונים ופרטיות', en: 'Data & privacy' }
+  ],
+  items: [
+    { t: 'start', he: ['איך בונים רשימה?', 'בלשונית "רשימה" מחפשים מוצר או בוחרים מחלקה ולוחצים ➕. עוד לחיצה מוסיפה עוד יחידה, ובתוך הרשימה משנים כמות עם + ו־−.'], en: ['How do I build a list?', 'In the List tab, search for a product or pick an aisle and tap ➕. Another tap adds one more, and inside the list you change the quantity with + and −.'] },
+    { t: 'start', he: ['איך רואים סופרים לידי?', 'בלשונית "השוואה" לוחצים "סופרים לידי" ומאשרים מיקום, ואז בוחרים טווח של 2 עד 25 ק״מ. אפשר גם פשוט לבחור עיר.'], en: ['How do I see stores near me?', 'In the Compare tab tap "Stores near me" and allow location, then pick a range from 2 to 25 km. You can also just pick a city.'] },
+    { t: 'prices', he: ['מה קורה אם מוצר לא נמכר בסופר?', 'הוא נספר לפי המחיר הממוצע, כדי שההשוואה תישאר הוגנת, ומופיע סימון ⚠️ עם מספר המוצרים החסרים. סופרים עם כל המוצרים מדורגים קודם.'], en: ['What if a store does not sell a product?', 'It is counted at the average price so the comparison stays fair, and a ⚠️ shows how many are missing. Stores with every product rank first.'] },
+    { t: 'prices', he: ['מה זה "לפצל בין שני סופרים"?', 'Sali בודק את כל הזוגות של הסופרים הכי זולים ומחשב כמה יעלה הסל אם קונים כל מוצר איפה שהוא זול יותר. אם החיסכון קטן מ־2 ₪, הוא ממליץ לא לפצל.'], en: ['What is "Split between two stores"?', 'Sali checks every pair of the cheapest stores and works out the basket cost if each product is bought where it is cheaper. If the saving is under ₪2, it says not to split.'] },
+    { t: 'prices', he: ['איך עובדות התראות המחיר?', 'בלשונית "התראות" קובעים מחיר יעד לכל מוצר 🎯. כשהמחיר הכי זול מגיע אליו, המוצר מסומן, מופיע מספר על הלשונית, ואם הפעלת התראות בטלפון מקבלים גם הודעה.'], en: ['How do price alerts work?', 'In the Alerts tab set a target price for each product 🎯. When the cheapest price reaches it, the product is marked, a number shows on the tab, and with phone alerts on you also get a notification.'] },
+    { t: 'data', he: ['מאיפה המחירים?', 'לפי חוק המזון, רשתות השיווק בישראל מפרסמות קבצי מחירים לכל סניף. באתר יש נתוני הדגמה באותו מבנה: 5 רשתות לדוגמה, 45 סניפים ו־89 מוצרים עם היסטוריה של 30 יום.'], en: ['Where do the prices come from?', 'By Israeli law, supermarket chains publish price files for every branch. The site uses demo data in the same shape: 5 sample chains, 45 branches and 89 products with 30 days of history.'] },
+    { t: 'data', he: ['המיקום שלי נשמר?', 'לא. המיקום משמש רק בתוך הדפדפן כדי לחשב מרחק לסופרים, ולא נשלח לשום מקום.'], en: ['Is my location stored?', 'No. It is used only inside your browser to measure distance to stores and is never sent anywhere.'] }
+  ]
+};

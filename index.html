@@ -1,33 +1,71 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Sali · הסל הכי זול שקרוב אלייך</title>
-  <meta name="description" content="בונים רשימת קניות ורואים באיזה סופר קרוב היא הכי זולה, עם התראה כשמוצר יורד במחיר. לפי נתוני חוק שקיפות המחירים.">
-  <link rel="icon" href="/logo.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#FFB4A2">
-  <meta property="og:title" content="Sali · הסל הכי זול שקרוב אלייך">
-  <meta property="og:description" content="השוואת סל קניות בין סופרמרקטים, עם התראות על ירידות מחיר.">
-  <meta property="og:image" content="https://noyaadivi.github.io/sali/social-preview.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    // theme, accessibility and language before the first paint, so nothing flashes
-    try {
-      const p = JSON.parse(localStorage.getItem('sali-prefs') || '{}');
-      const r = document.documentElement;
-      if (p.theme) r.dataset.theme = p.theme;
-      for (const k of ['contrast', 'still', 'links', 'plain']) if (p[k]) r.classList.add('a11y-' + k);
-      if (p.size) r.style.setProperty('--scale', p.size);
-      if (p.lang === 'en') { r.lang = 'en'; r.dir = 'ltr'; }
-    } catch (e) {}
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sali · איפה הסל הכי זול</title>
+<meta name="description" content="Sali: בונים רשימת קניות ורואים באיזה סופר קרוב היא הכי זולה, עם התראות על ירידות מחיר.">
+<meta name="theme-color" content="#F5FAFF">
+<meta name="color-scheme" content="light dark">
+<meta name="application-name" content="Sali">
+<meta name="apple-mobile-web-app-title" content="Sali">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="Sali · איפה הסל הכי זול">
+<meta property="og:description" content="Sali: בונים רשימת קניות ורואים באיזה סופר קרוב היא הכי זולה, עם התראות על ירידות מחיר.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://noyaadivi.github.io/sali/">
+<meta property="og:image" content="https://noyaadivi.github.io/sali/docs/social/sali-linkedin-he.png">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://noyaadivi.github.io/sali/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+<script>(function(){try{if(localStorage.getItem('sali:lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}})();</script>
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('noya-kit:theme'));if(!t&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
 </head>
 <body>
-  <div id="root"></div>
-  <noscript>Sali צריך JavaScript כדי לעבוד.</noscript>
-  <script type="module" src="/src/main.tsx"></script>
+<a class="skip" href="#main">דילוג לתוכן הראשי</a>
+<div class="bg" aria-hidden="true">
+  <div class="blobs"><span></span><span></span><span></span><span></span></div>
+  <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span><span class="spark s4">✦</span><span class="spark s5">✦</span>
+  <span class="floaty f1">🛒</span><span class="floaty f2">🥖</span><span class="floaty f3">🧀</span><span class="floaty f4">🍎</span>
+</div>
+
+<header class="topbar"></header>
+
+<main id="main" tabindex="-1"><noscript><p style="padding:24px;text-align:center">כדי להשתמש ב־Sali צריך להפעיל JavaScript בדפדפן 🙂 · Sali needs JavaScript turned on</p></noscript></main>
+
+<footer class="site-foot"></footer>
+
+<button class="fab" id="fab" data-act="fab" aria-label="הוספה" hidden><span>+</span></button>
+<nav class="tabbar" id="tabbar" aria-label="ניווט ראשי"></nav>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-card">
+    <span class="grab" aria-hidden="true"></span>
+    <button class="x" data-act="close" aria-label="סגירה">✕</button>
+    <div id="sheet-body"></div>
+  </div>
+</dialog>
+
+<div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="core.js" defer></script>
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+<script src="noya-kit.js" defer></script>
+<script src="faq.js" defer></script>
+<script src="noya-app.js" data-sw="sw.js" data-repo="https://github.com/NoyaAdivi/sali" data-before=".site-foot" defer></script>
+<script src="fx.js" data-burst=".btn.primary, .fab" data-reveal="off" data-bar="off" defer></script>
 </body>
 </html>
