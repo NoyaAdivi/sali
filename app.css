@@ -73,24 +73,24 @@ s{ color:var(--muted) }
 /* =========================================================
    Sali · its own look (palette, type, shapes, motion)
    ========================================================= */
-:root{ --navy:#2c3a12; --navy-2:#4c6a19; --sky:#a3d65c; --sky-d:#42780e; --sky-m:#e5f5cd; --sky-l:#f5fbea; --teal:#bb4424; --mint:#ffe1d6; --mint-d:#bb4424; --sand:#fff1bf; --sand-d:#876500; --coral:#bb4061; --coral-l:#fde0e6; --lilac:#fff1bf; --lilac-d:#876500; --blush:#fde0e6; --blush-d:#bb4061; --bg:#fbfdf5; --bg2:#f0f7e2; --ink:#2c3a12; --muted:#61704b; --line:#e2eecd; --line-2:#cde0aa; --grad:linear-gradient(120deg,#d8f1b3,#ffd3c4,#fff0b5); --grad-2:linear-gradient(120deg,#a3d65c,#ff9b7b,#ffd76a,#a3d65c); --fx-bar:linear-gradient(90deg,#a3d65c,#ff9b7b,#ffd76a,#a3d65c); --press:0 4px 0 #c4e29a }
+:root{ --navy:#2c3a12; --navy-2:#4c6a19; --sky:#a3d65c; --sky-d:#42780e; --sky-m:#e5f5cd; --sky-l:#f5fbea; --teal:#bb4424; --mint:#ffe1d6; --mint-d:#bb4424; --sand:#fff1bf; --sand-d:#876500; --coral:#bb4061; --coral-l:#fde0e6; --lilac:#fff1bf; --lilac-d:#876500; --blush:#fde0e6; --blush-d:#bb4061; --bg:#fbfdf5; --bg2:#f0f7e2; --ink:#2c3a12; --muted:#61704b; --line:#e2eecd; --line-2:#cde0aa; --grad:linear-gradient(120deg,#d8f1b3,#ffd3c4,#fff0b5); --grad-2:linear-gradient(120deg,#d3ecad,#ecf8da,#d3ecad); --fx-bar:linear-gradient(90deg,#d3ecad,#ecf8da,#d3ecad); --press:0 4px 0 #c4e694 }
 :root{ --font:"Rubik",system-ui,sans-serif; --head:"Varela Round","Rubik",system-ui,sans-serif; --r:28px; --r-sm:18px }
-html[data-theme="dark"]{ --navy:#f3fbe6; --navy-2:#cdeb9f; --sky:#b6e37a; --sky-d:#b6e37a; --sky-m:#2c4214; --sky-l:#1e2e0f; --teal:#ff9f80; --mint:#45231a; --mint-d:#ff9f80; --sand:#3d3415; --sand-d:#ffd76a; --coral:#ff9db5; --coral-l:#43202a; --lilac:#3d3415; --lilac-d:#ffd76a; --blush:#43202a; --blush-d:#ff9db5; --bg:#121a0b; --bg2:#18230f; --ink:#f3fbe6; --muted:#aebd96; --line:#2c3d1b; --line-2:#3b5224; --grad:linear-gradient(120deg,#7fb63f,#e07c5e,#d6b34a); --grad-2:linear-gradient(120deg,#a3d65c,#ff8f6c,#f0c95a,#a3d65c); --fx-bar:linear-gradient(90deg,#a3d65c,#ff8f6c,#f0c95a,#a3d65c); --card:rgba(29,41,18,.9); --solid:#1f2c13 }
+html[data-theme="dark"]{ --navy:#f3fbe6; --navy-2:#cdeb9f; --sky:#b6e37a; --sky-d:#b6e37a; --sky-m:#2c4214; --sky-l:#1e2e0f; --teal:#ff9f80; --mint:#45231a; --mint-d:#ff9f80; --sand:#3d3415; --sand-d:#ffd76a; --coral:#ff9db5; --coral-l:#43202a; --lilac:#3d3415; --lilac-d:#ffd76a; --blush:#43202a; --blush-d:#ff9db5; --bg:#121a0b; --bg2:#18230f; --ink:#f3fbe6; --muted:#aebd96; --line:#2c3d1b; --line-2:#3b5224; --grad:linear-gradient(120deg,#7fb63f,#e07c5e,#d6b34a); --grad-2:linear-gradient(120deg,#5c7a38,#486228,#5c7a38); --fx-bar:linear-gradient(90deg,#5c7a38,#486228,#5c7a38); --card:rgba(29,41,18,.9); --solid:#1f2c13 }
 .blobs span:nth-child(1){ background:#dff3c3!important }
 .blobs span:nth-child(2){ background:#ffd9cc!important }
 .blobs span:nth-child(3){ background:#fff1c4!important }
 .blobs span:nth-child(4){ background:#fde0e6!important }
-.bg::after{ background:conic-gradient(from 0deg at 50% 50%,#a3d65c33,#ff9b7b33,#ffd76a33,#a3d65c33)!important }
+.bg::after{ background:conic-gradient(from 0deg at 50% 50%,#d3ecad33,#ecf8da33,#d3ecad33)!important }
 ::selection{ background:#e5f5cd; color:#2c3a12 }
 
-/* Sali: the market. A gingham tablecloth, round shapes and price tags */
-.bg{ background-image:linear-gradient(90deg,color-mix(in srgb,var(--mint) 55%,transparent) 50%,transparent 50%),
-  linear-gradient(color-mix(in srgb,var(--mint) 55%,transparent) 50%,transparent 50%)!important; background-size:44px 44px!important; opacity:.7 }
-.chip{ position:relative; padding-inline-start:22px!important }
-.chip::before{ content:""; position:absolute; inset-inline-start:9px; top:50%; width:6px; height:6px; margin-top:-3px; border-radius:50%;
-  background:var(--bg); box-shadow:inset 0 0 0 1.5px currentColor; opacity:.55 }
-.stat{ border:2px dashed color-mix(in srgb,var(--sky-d) 35%,transparent)!important }
-.hello h1 .wave,.hello h1{ }
+/* Sali: a calm market. Round shapes and a rolling cart */
 .hello h1::after{ content:" 🛒"; display:inline-block; animation:sl-roll 3.2s ease-in-out infinite }
-html[data-theme="dark"] .bg{ opacity:.22 }
 @keyframes sl-roll{ 0%,100%{ transform:translateX(0) rotate(0) } 25%{ transform:translateX(-6px) rotate(-6deg) } 60%{ transform:translateX(4px) rotate(4deg) } }
+
+/* Clean pastel: plain background, soft single-color buttons and readable titles */
+.bg{ background-image:none!important; opacity:1!important }
+.bg::after{ display:none!important }
+h1 u,h1 em,.hero h1 span{ background:linear-gradient(120deg,var(--sky-d),var(--navy-2),var(--sky-d))!important; background-size:300% 100%!important; -webkit-background-clip:text!important; background-clip:text!important }
+.btn.primary,.fab,.tab-pill,.chip[aria-pressed="true"],.step > span,.tnav.on,.sc-next,.top-add:not([hidden]){ background:var(--grad-2)!important; background-size:300% 100%!important; color:var(--navy)!important; box-shadow:0 3px 0 var(--sky-m),0 6px 14px -8px color-mix(in srgb,var(--sky-d) 40%,transparent)!important }
+html[data-theme="dark"] .btn.primary,html[data-theme="dark"] .fab,html[data-theme="dark"] .tab-pill,html[data-theme="dark"] .tnav.on,html[data-theme="dark"] .top-add:not([hidden]){ box-shadow:0 3px 0 rgba(0,0,0,.25)!important }
+.blobs span{ opacity:.45!important }
