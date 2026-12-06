@@ -185,7 +185,7 @@ sali/
 <details>
 <summary><b>🙏 Credits</b></summary>
 
-[Leaflet](https://leafletjs.com) (BSD 2) · Maps © [OpenStreetMap](https://www.openstreetmap.org/copyright) · Fonts [Secular One](https://fonts.google.com/specimen/Secular+One), [Rubik](https://fonts.google.com/specimen/Rubik) and [Varela Round](https://fonts.google.com/specimen/Varela+Round) (SIL OFL) · App shell from [Nestly](https://github.com/NoyaAdivi/nestly)
+[Leaflet](https://leafletjs.com) (BSD 2) · Maps © [OpenStreetMap](https://www.openstreetmap.org/copyright) · Fonts [Rubik](https://fonts.google.com/specimen/Rubik) and [Varela Round](https://fonts.google.com/specimen/Varela+Round) (SIL OFL) · App shell from [Nestly](https://github.com/NoyaAdivi/nestly)
 </details>
 
 <div>

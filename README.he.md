@@ -185,7 +185,7 @@ sali/
 <details dir="rtl">
 <summary><b>🙏 קרדיטים</b></summary>
 
-[Leaflet](https://leafletjs.com) (BSD 2) · מפות © [OpenStreetMap](https://www.openstreetmap.org/copyright) · גופנים [Secular One](https://fonts.google.com/specimen/Secular+One), [Rubik](https://fonts.google.com/specimen/Rubik) ו־[Varela Round](https://fonts.google.com/specimen/Varela+Round) (SIL OFL) · מבנה האפליקציה מ־[Nestly](https://github.com/NoyaAdivi/nestly)
+[Leaflet](https://leafletjs.com) (BSD 2) · מפות © [OpenStreetMap](https://www.openstreetmap.org/copyright) · גופנים [Rubik](https://fonts.google.com/specimen/Rubik) ו־[Varela Round](https://fonts.google.com/specimen/Varela+Round) (SIL OFL) · מבנה האפליקציה מ־[Nestly](https://github.com/NoyaAdivi/nestly)
 </details>
 
 <div dir="rtl">
