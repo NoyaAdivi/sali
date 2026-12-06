@@ -27,7 +27,7 @@
 
 <table align="center">
   <tr>
-    <td align="center" width="25%"><a href="app.js"><b>⚖️ Basket compare</b></a><br><sub>45 branches, 5 chains</sub></td>
+    <td align="center" width="25%"><a href="app.js"><b>⚖️ Basket compare</b></a><br><sub>real prices, updated every morning</sub></td>
     <td align="center" width="25%"><a href="app.js"><b>📍 By location</b></a><br><sub>a 2 to 25 km range</sub></td>
     <td align="center" width="25%"><a href="data.js"><b>📉 Price history</b></a><br><sub>30 days per product</sub></td>
     <td align="center" width="25%"><a href="app.js"><b>🔔 Alerts</b></a><br><sub>a target price per product</sub></td>
@@ -96,7 +96,7 @@
       <ul>
         <li><a href="noya-kit.js"><b>A draggable accessibility button</b></a></li>
         <li><b>Dark mode</b>, Hebrew and English</li>
-        <li>The <a href="styles.css"><b>Nestly</b></a> design</li>
+        <li>Its own <a href="market.css"><b>pastel market design</b></a>: an awning, price tags on strings, a printed receipt and a cart that fills up</li>
         <li><a href="faq.js"><b>A searchable FAQ</b></a></li>
       </ul>
     </td>
@@ -182,7 +182,7 @@ sali/
 <details>
 <summary><b>🙏 Credits</b></summary>
 
-[Leaflet](https://leafletjs.com) (BSD 2) · מפות © [OpenStreetMap](https://www.openstreetmap.org/copyright) · Fonts [Rubik](https://fonts.google.com/specimen/Rubik) and [Fredoka](https://fonts.google.com/specimen/Fredoka) (SIL OFL) · Design based on [Nestly](https://github.com/NoyaAdivi/nestly)
+[Leaflet](https://leafletjs.com) (BSD 2) · Maps © [OpenStreetMap](https://www.openstreetmap.org/copyright) · Fonts [Secular One](https://fonts.google.com/specimen/Secular+One), [Rubik](https://fonts.google.com/specimen/Rubik) and [Varela Round](https://fonts.google.com/specimen/Varela+Round) (SIL OFL) · App shell from [Nestly](https://github.com/NoyaAdivi/nestly)
 </details>
 
 <div>
