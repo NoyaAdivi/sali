@@ -39,12 +39,12 @@ html[data-theme="dark"] body{ background:linear-gradient(180deg,#141c0d 0%,#121a
 h1,h2,h3,.brand-txt b,.big-n,.stat .n,.ring b{ font-family:var(--mk-display)!important; letter-spacing:.2px }
 
 /* ---------- top bar: a shop awning ---------- */
-.topbar{ position:sticky; background:var(--mk-peach)!important; border:0!important; box-shadow:0 10px 24px -18px rgba(200,96,63,.55)!important; padding-bottom:12px!important }
+.topbar{ background:var(--mk-peach)!important; border-color:transparent!important; box-shadow:0 10px 24px -18px rgba(200,96,63,.55)!important }
 .topbar::after{ content:""; position:absolute; inset-inline:0; bottom:-13px; height:14px; pointer-events:none;
   background:radial-gradient(circle at 14px 0,var(--mk-peach) 13px,transparent 14px) 0 0/28px 14px repeat-x }
 html[data-theme="dark"] .topbar{ box-shadow:0 10px 24px -14px rgba(0,0,0,.6)!important }
 .topbar .brand .logo-wrap, .topbar .brand img{ transition:transform .5s var(--mk-spring) }
-.topbar .brand:hover img{ transform:rotate(-10deg) scale(1.08) }
+.topbar .brand:hover img{ transform:scale(1.05) }
 
 /* ---------- hero ---------- */
 .hello{ position:relative; overflow:visible }
@@ -79,7 +79,6 @@ html[dir="ltr"] .mk-cart{ animation-name:mk-roll-ltr }
 .stat:nth-child(1){ background:linear-gradient(160deg,var(--mk-pista),var(--mk-paper) 75%)!important }
 .stat:nth-child(2){ background:linear-gradient(160deg,var(--mk-peach),var(--mk-paper) 75%)!important }
 .stat:nth-child(3){ background:linear-gradient(160deg,var(--mk-butter),var(--mk-paper) 75%)!important }
-.stat:hover{ animation:mk-swing 1.2s var(--mk-spring) }
 @keyframes mk-swing{ 0%{ transform:rotate(0) } 20%{ transform:rotate(4deg) } 45%{ transform:rotate(-3deg) } 70%{ transform:rotate(1.5deg) } 100%{ transform:rotate(0) } }
 .stat .n{ font-size:2rem!important }
 .ring .fg{ stroke:var(--mk-pista-d)!important; stroke-linecap:round; filter:drop-shadow(0 2px 4px color-mix(in srgb,var(--mk-pista-d) 40%,transparent)) }
@@ -94,33 +93,36 @@ html[dir="ltr"] .mk-cart{ animation-name:mk-roll-ltr }
 .card.best{ background:linear-gradient(150deg,var(--mk-pista),var(--mk-paper) 70%)!important; overflow:visible }
 .card.best::after{ content:"הכי זול!"; position:absolute; top:-14px; inset-inline-end:16px; padding:6px 12px; border-radius:12px;
   font-family:var(--mk-display); font-size:.9rem; color:var(--mk-rose-d); background:var(--mk-rose); border:2px dashed var(--mk-rose-d);
-  transform:rotate(8deg); animation:mk-stamp .7s var(--mk-spring) .3s both }
+  transform:rotate(8deg) }
+.mk-enter .card.best::after{ animation:mk-stamp .7s var(--mk-spring) .3s both }
 html[lang="en"] .card.best::after{ content:"Best deal!" }
 @keyframes mk-stamp{ 0%{ transform:rotate(8deg) scale(2.4); opacity:0 } 70%{ transform:rotate(8deg) scale(.92); opacity:1 } 100%{ transform:rotate(8deg) scale(1) } }
 .big-n{ font-size:2.1rem!important; color:var(--mk-pista-d)!important }
 
 /* ---------- product rows ---------- */
 .list .item{ border-radius:18px!important; background:color-mix(in srgb,var(--mk-paper) 85%,transparent)!important; transition:transform .35s var(--mk-spring), box-shadow .3s, background .3s!important }
-.list .item:hover{ transform:translateY(-3px) scale(1.01); box-shadow:0 12px 20px -14px rgba(44,58,18,.4) }
+.list .item:hover{ box-shadow:0 10px 18px -14px rgba(44,58,18,.35) }
 .t-emoji{ display:inline-grid!important; place-items:center; width:44px; height:44px; border-radius:14px; font-size:1.45rem; background:var(--mk-butter); transition:transform .5s var(--mk-spring) }
 .list .item:nth-child(3n+2) .t-emoji{ background:var(--mk-peach) }
 .list .item:nth-child(3n+3) .t-emoji{ background:var(--mk-pista) }
-.list .item:hover .t-emoji{ transform:translateY(-4px) rotate(-12deg) scale(1.12) }
+
 
 /* price drops: the old price gets crossed out, the new one pops, the % is a sticker */
 .item s{ position:relative; text-decoration:none!important; color:var(--muted) }
-.item s::after{ content:""; position:absolute; inset-inline:-2px; top:52%; height:2px; border-radius:2px; background:var(--mk-rose-d); transform:scaleX(0); transform-origin:right; animation:mk-strike .6s ease .4s forwards }
+.item s::after{ content:""; position:absolute; inset-inline:-2px; top:52%; height:2px; border-radius:2px; background:var(--mk-rose-d); transform-origin:right }
+.mk-enter .item s::after{ transform:scaleX(0); animation:mk-strike .6s ease .4s forwards }
 html[dir="ltr"] .item s::after{ transform-origin:left }
 @keyframes mk-strike{ to{ transform:scaleX(1) } }
-.item .mint-t{ display:inline-block; animation:mk-pop .6s var(--mk-spring) .8s both }
+.item .mint-t{ display:inline-block }
+.mk-enter .item .mint-t{ animation:mk-pop .6s var(--mk-spring) .8s both }
 @keyframes mk-pop{ 0%{ transform:scale(.4); opacity:0 } 100%{ transform:scale(1); opacity:1 } }
 .item .pill.mint{ transform:rotate(-6deg); background:var(--mk-rose)!important; color:var(--mk-rose-d)!important; border:2px dashed color-mix(in srgb,var(--mk-rose-d) 50%,transparent)!important; animation:mk-wobble 3s ease-in-out infinite }
 @keyframes mk-wobble{ 0%,100%{ transform:rotate(-6deg) } 50%{ transform:rotate(4deg) scale(1.06) } }
 
 /* ---------- the comparison: a printed receipt ---------- */
 .rank > .item{ position:relative; background:var(--mk-paper)!important; border:0!important; border-radius:6px!important; margin:0!important;
-  border-bottom:2px dashed color-mix(in srgb,var(--mk-shelf-d) 60%,transparent)!important; box-shadow:none!important;
-  animation:mk-print .5s ease both; animation-delay:calc(var(--i,0) * 70ms) }
+  border-bottom:2px dashed color-mix(in srgb,var(--mk-shelf-d) 60%,transparent)!important; box-shadow:none!important }
+.mk-enter .rank > .item{ animation:mk-print .5s ease both; animation-delay:calc(var(--i,0) * 70ms) }
 @keyframes mk-print{ 0%{ opacity:0; transform:translateY(-12px); clip-path:inset(0 0 100% 0) } 100%{ opacity:1; transform:none; clip-path:inset(0 0 0 0) } }
 .list.rank{ background:var(--mk-paper); padding:14px 12px 22px; border-radius:16px 16px 0 0; position:relative;
   box-shadow:0 18px 30px -26px rgba(44,58,18,.5);
@@ -137,28 +139,28 @@ html[dir="ltr"] .item s::after{ transform-origin:left }
 .btn{ border-radius:16px!important; transition:transform .25s var(--mk-spring), box-shadow .2s!important }
 .btn.primary{ background:var(--mk-pista)!important; color:var(--mk-ink)!important; border:2px solid color-mix(in srgb,var(--mk-pista-d) 45%,transparent)!important;
   box-shadow:0 4px 0 color-mix(in srgb,var(--mk-pista-d) 45%,transparent)!important }
-.btn.primary:hover{ transform:translateY(-2px) rotate(-1deg) }
+.btn.primary:hover{ transform:translateY(-1px) }
 .btn.primary:active{ transform:translateY(3px)!important; box-shadow:0 1px 0 color-mix(in srgb,var(--mk-pista-d) 45%,transparent)!important }
 .chip{ border-radius:999px!important; transition:transform .3s var(--mk-spring), background .2s!important }
-.chip:hover{ transform:translateY(-2px) rotate(-2deg) }
+
 .chip[aria-pressed="true"]{ background:var(--mk-butter)!important; color:var(--mk-ink)!important; border-color:color-mix(in srgb,var(--mk-butter-d) 40%,transparent)!important; box-shadow:0 3px 0 color-mix(in srgb,var(--mk-butter-d) 35%,transparent)!important }
 .i-btn{ border-radius:14px!important; background:var(--mk-butter)!important; border-color:color-mix(in srgb,var(--mk-butter-d) 30%,transparent)!important; transition:transform .35s var(--mk-spring)!important }
-.i-btn:hover{ transform:rotate(90deg) scale(1.1) }
+
 .i-btn.on{ background:var(--mk-pista)!important }
-.qty .i-btn:hover{ transform:scale(1.12) }
+
 
 /* ---------- bottom bar: a basket ---------- */
 .tabbar{ background:color-mix(in srgb,var(--mk-paper) 88%,transparent)!important; border:2px solid color-mix(in srgb,var(--mk-shelf-d) 50%,transparent)!important;
   box-shadow:0 5px 0 var(--mk-shelf), 0 18px 34px -16px rgba(44,58,18,.45)!important; border-radius:26px!important }
-.tab-pill{ background:var(--mk-peach)!important; box-shadow:0 3px 0 color-mix(in srgb,var(--mk-peach-d) 35%,transparent)!important; transition:all .55s var(--mk-spring)!important }
+.tab-pill{ background:var(--mk-peach)!important; box-shadow:0 3px 0 color-mix(in srgb,var(--mk-peach-d) 35%,transparent)!important; transition:transform .3s ease, width .3s ease, opacity .3s!important }
 .tab .ico{ display:inline-block; transition:transform .45s var(--mk-spring) }
-.tab:hover .ico{ transform:translateY(-4px) rotate(-10deg) }
-.tab.mk-hop .ico{ animation:mk-hop .7s var(--mk-spring) }
-@keyframes mk-hop{ 0%{ transform:scale(1) } 30%{ transform:translateY(-10px) scale(1.35) rotate(-12deg) } 60%{ transform:translateY(0) scale(.9) } 100%{ transform:scale(1) } }
-.badge{ background:var(--mk-rose-d)!important; color:#fff!important; animation:mk-pop .5s var(--mk-spring) }
+
+.tab.mk-hop .ico{ animation:mk-hop .45s ease }
+@keyframes mk-hop{ 0%,100%{ transform:scale(1) } 40%{ transform:scale(1.18) } }
+.badge{ background:var(--mk-rose-d)!important; color:#fff!important }
 .fab{ background:var(--mk-pista)!important; color:var(--mk-ink)!important; border:2px solid color-mix(in srgb,var(--mk-pista-d) 45%,transparent)!important; box-shadow:0 5px 0 color-mix(in srgb,var(--mk-pista-d) 45%,transparent), 0 16px 26px -12px rgba(44,58,18,.5)!important }
 .fab span{ display:inline-block; transition:transform .5s var(--mk-spring) }
-.fab:hover span{ transform:rotate(180deg) scale(1.15) }
+
 
 /* the product that flies into the cart when added */
 .mk-fly{ position:fixed; z-index:9999; font-size:1.6rem; pointer-events:none; will-change:transform,opacity;
@@ -175,8 +177,8 @@ html[dir="ltr"] .item s::after{ transform-origin:left }
 @keyframes mk-pin{ 0%{ transform:rotate(-45deg) translate(0,-30px) scale(.4); opacity:0 } 100%{ transform:rotate(-45deg) scale(1); opacity:1 } }
 
 /* entrance: sections slide up one after the other */
-.view > section, .view > .stats, .view > .card{ animation:mk-in .7s var(--mk-spring) both }
-.view > :nth-child(2){ animation-delay:.06s } .view > :nth-child(3){ animation-delay:.12s } .view > :nth-child(4){ animation-delay:.18s } .view > :nth-child(5){ animation-delay:.24s }
+.mk-enter .view > section, .mk-enter .view > .stats, .mk-enter .view > .card{ animation:mk-in .6s ease both }
+.mk-enter .view > :nth-child(2){ animation-delay:.06s } .mk-enter .view > :nth-child(3){ animation-delay:.12s } .mk-enter .view > :nth-child(4){ animation-delay:.18s } .mk-enter .view > :nth-child(5){ animation-delay:.24s }
 @keyframes mk-in{ 0%{ opacity:0; transform:translateY(22px) scale(.98) } 100%{ opacity:1; transform:none } }
 
 @media (prefers-reduced-motion: reduce){
