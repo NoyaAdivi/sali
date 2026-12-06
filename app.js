@@ -198,7 +198,15 @@
     fab: t => t === 'home' || t === 'compare' ? K().L('הוספת מוצר', 'Add a product') : null,
     onFab() { K().go('list'); setTimeout(() => document.getElementById('q')?.focus(), 250); },
     onChip(g, v) { if (g === 'cat') { cat = v; K().refresh(); } if (g === 'rad') { radius = +v; K().refresh(); } if (g === 'sort') { sort = v; K().refresh(); } },
-    init() { list = K().store.get('list', []); watch = K().store.get('watch', {}); city = K().store.get('city', ''); setTimeout(checkAlerts, 1500); },
+    init() {
+      list = K().store.get('list', []); watch = K().store.get('watch', {}); city = K().store.get('city', '');
+      // products leave the catalog over time (and the demo products are gone), so drop what no longer exists
+      const has = c => D().catalog.some(p => p.c === c);
+      const n = list.length + Object.keys(watch).length;
+      list = list.filter(i => has(i.c)); watch = Object.fromEntries(Object.entries(watch).filter(([c]) => has(c)));
+      if (list.length + Object.keys(watch).length !== n) save();
+      setTimeout(checkAlerts, 1500);
+    },
     forms: { target(f, d) { const c = f.dataset.c, t = +d.get('t'); watch[c] = t; save(); K().closeSheet(); K().refresh(); K().toast(minPrice(c) <= t ? K().L('🔔 המחיר כבר ביעד!', '🔔 The price is already at your target!') : K().L('🎯 נודיע כשהמחיר ירד', '🎯 We will let you know when it drops')); checkAlerts(); } },
     acts: {
       add(a) { add(a.dataset.c); },

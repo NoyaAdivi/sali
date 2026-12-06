@@ -59,19 +59,21 @@ CITY_ALIASES = {"תא": "תל אביב", "תל אביב יפו": "תל אביב"
                 "מודיעין מכבים רעות": "מודיעין", "מודיעיןמכביםרעות": "מודיעין", "ראשלצ": "ראשון לציון",
                 "ראשון": "ראשון לציון", "קריית אונו": None}
 
-# category: keywords in the product name (first match wins, in this order)
+# category: words in the product name (a word counts when a word of the name starts with it; first match wins)
 CATEGORIES = [
-    ("baby", ["חיתול", "מטרנה", "סימילאק", "נוטרילון", "מגבונים לתינוק", "מגבונים"]),
-    ("home", ["נייר טואלט", "מגבות נייר", "אקונומיקה", "נוזל כלים", "סבון כלים", "אבקת כביסה", "ג'ל כביסה", "מרכך כביסה", "שקיות אשפה", "נייר אפיה", "רדיד"]),
-    ("frozen", ["קפוא", "גלידה", "בצק עלים", "ירקות קפואים"]),
-    ("meat", ["חזה עוף", "שניצל", "פסטרמה", "נקניק", "קבב", "המבורגר", "כרעיים", "פרגית", "בשר טחון"]),
-    ("dairy", ["חלב", "גבינה", "יוגורט", "קוטג", "שמנת", "חמאה", "לבן ", "מעדן", "ביצים", "אשל", "גיל "]),
+    ("baby", ["חיתולים", "חיתול", "מטרנה", "סימילאק", "נוטרילון", "מגבונים", "מוצץ"]),
+    ("home", ["נייר טואלט", "מגבות נייר", "אקונומיקה", "נוזל כלים", "סבון כלים", "אבקת כביסה", "ג'ל כביסה", "מרכך כביסה", "שקיות אשפה", "נייר אפיה", "רדיד", "מטליות", "ספוג"]),
+    ("frozen", ["קפוא", "קפואה", "קפואים", "גלידה", "בצק עלים"]),
+    ("meat", ["חזה עוף", "שניצל", "פסטרמה", "נקניק", "נקניקיות", "קבב", "המבורגר", "כרעיים", "פרגית", "בשר טחון"]),
+    ("dairy", ["חלב", "גבינה", "גבינת", "יוגורט", "קוטג'", "קוטג", "שמנת", "חמאה", "לבן", "מעדן", "ביצים", "לבנה"]),
     ("bakery", ["לחם", "פיתות", "פיתה", "לחמניות", "חלה", "טורטיה"]),
-    ("drinks", ["מים מינרלים", "קוקה קולה", "קולה", "מיץ", "סודה", "תפוזים", "נביעות", "שוופס", "פריגת"]),
-    ("snacks", ["ביסלי", "במבה", "צ'יפס", "תפוצ'יפס", "שוקולד", "עוגיות", "וופל", "ופל", "חטיף", "בייגלה"]),
-    ("produce", ["עגבניות שרי", "תפוחי אדמה", "גזר", "חסה", "בצל", "מלפפון"]),
-    ("pantry", ["אורז", "פסטה", "ספגטי", "קמח", "סוכר", "שמן", "טונה", "רסק", "קפה", "תה ", "מלח", "קטשופ", "טחינה", "חומוס", "פתיתים", "קורנפלקס", "דבש", "ריבה"]),
+    ("drinks", ["מים מינרלים", "קולה", "מיץ", "סודה", "נביעות", "שוופס", "פריגת", "תפוזינה"]),
+    ("snacks", ["ביסלי", "במבה", "צ'יפס", "תפוצ'יפס", "שוקולד", "עוגיות", "וופל", "ופל", "חטיף", "בייגלה", "דובונים"]),
+    ("produce", ["עגבניות", "תפוחי אדמה", "גזר", "חסה", "בצל", "מלפפונים", "מלפפון"]),
+    ("pantry", ["אורז", "פסטה", "ספגטי", "קמח", "סוכר", "שמן", "טונה", "רסק", "קפה", "תה", "מלח", "קטשופ", "טחינה", "חומוס", "פתיתים", "קורנפלקס", "דבש", "ריבה", "ריבת"]),
 ]
+# toiletries and cosmetics share words with food ("מלפפון", "חלב", "דבש"), so they never go into food categories
+NOT_FOOD = ["סבון", "שמפו", "מרכך", "ג'ל רחצה", "תחליב", "קרם", "דאודורנט", "משחת", "מסכה", "סרום", "אל סבון", "בושם", "ליפסטיק", "קצף"]
 
 CTX = ssl.create_default_context()
 CTX_LOOSE = ssl.create_default_context()
@@ -234,7 +236,21 @@ class Cerberus:
         return parse_stores(self._latest(r"^Stores" + self.chain["id"]))
 
     def price_full(self, store_id):
-        return self._latest(rf"^PriceFull{self.chain['id']}-0*{int(store_id)}-")
+        """File names differ between chains: PriceFull<chain>-<store>-<date>, sometimes with a sub-chain
+        (PriceFull<chain>-<sub>-<store>-<date>). The store is the last number before the date."""
+        if self.files is None:
+            self._login()
+        mine = []
+        for f in self.files:
+            m = re.match(rf"^PriceFull{self.chain['id']}-(.+?)-(\d{{8,14}})", f, re.I)
+            if m and int(m.group(1).split("-")[-1]) == int(store_id):
+                mine.append((m.group(2), f))
+        if not mine:
+            if not getattr(self, "_shown", False):
+                self._shown = True
+                log("  file names here look like: " + ", ".join([f for f in self.files if f.lower().startswith("pricefull")][:3] or self.files[:3]))
+            raise RuntimeError(f"no PriceFull for store {store_id}")
+        return self._get("/file/d/" + urllib.parse.quote(max(mine)[1]))
 
 
 def parse_stores(raw):
@@ -310,8 +326,16 @@ def load_previous():
 
 
 def category(name):
+    clean = re.sub(r"[^\w'׳\s]", " ", name)
+    tokens = clean.split()
+    text = " " + " ".join(tokens) + " "
+    def has(w):
+        return f" {w} " in text if " " in w else any(t == w or (t.startswith(w) and len(t) - len(w) <= 2) for t in tokens)
+    toiletry = any(has(w) for w in NOT_FOOD)
     for cat, words in CATEGORIES:
-        if any(w in name for w in words):
+        if toiletry and cat not in ("home", "baby"):
+            continue
+        if any(has(w) for w in words):
             return cat
     return None
 
