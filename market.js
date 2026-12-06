@@ -76,7 +76,7 @@
     if (!btn || still()) return;
     const row = btn.closest('.item'), emo = row && row.querySelector('.t-emoji');
     const tab = document.querySelector('.tab[data-go="list"]');
-    if (!emo || !tab) return;
+    if (!emo || !tab || !tab.offsetParent) return; // on wide screens the bottom bar is hidden
     const a = emo.getBoundingClientRect(), b = tab.getBoundingClientRect();
     const f = document.createElement('span');
     f.className = 'mk-fly';
@@ -95,10 +95,23 @@
   }, true);
 
   /* ---------- run after every screen render ---------- */
+  // Screens are redrawn on every tap, so the entrance motion runs only when the visitor
+  // actually moves to another screen. Otherwise the page would jump on every click.
+  let lastView = null, enterTimer = null;
   function onRender() {
     const main = document.getElementById('main');
     if (!main) return;
-    scene(); countUp(main); receipt(main);
+    scene(); receipt(main);
+    const view = location.hash.slice(1) || 'home';
+    if (view !== lastView) {
+      lastView = view;
+      if (!still()) {
+        main.classList.add('mk-enter');
+        clearTimeout(enterTimer);
+        enterTimer = setTimeout(() => main.classList.remove('mk-enter'), 1600);
+        countUp(main);
+      }
+    }
   }
   const start = () => {
     const main = document.getElementById('main');
