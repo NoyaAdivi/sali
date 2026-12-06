@@ -131,7 +131,7 @@ flowchart RL
 
 <div dir="rtl">
 
-<p align="center"><sub>הנתונים באתר הם נתוני הדגמה באותו מבנה של קבצי המחירים שהרשתות מחויבות לפרסם לפי חוק המזון. הלוגיקה: <a href="app.js">app.js</a> · הנתונים: <a href="data.js">data.js</a></sub></p>
+<p align="center"><sub>מחירים אמיתיים מהקבצים שהרשתות מחויבות לפרסם לפי חוק המזון, שנבנים מחדש כל בוקר <a href="scripts/build-prices.py">בסקריפט של GitHub Actions</a>. הלוגיקה: <a href="app.js">app.js</a> · הנתונים: <a href="data.js">data.js</a></sub></p>
 
 <a name="tech-stack"></a>
 <p align="center"><a href="#run-locally"><img src="docs/readme/stack-he.svg" width="100%" alt="טכנולוגיות"></a></p>

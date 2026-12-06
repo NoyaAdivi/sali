@@ -131,7 +131,7 @@ flowchart LR
 
 <div>
 
-<p align="center"><sub>The site uses demo data in the same shape as the price files chains must publish under the Israeli Food Law. The logic: <a href="app.js">app.js</a> · The data: <a href="data.js">data.js</a></sub></p>
+<p align="center"><sub>Real prices from the files chains must publish under the Israeli Food Law, rebuilt every morning by <a href="scripts/build-prices.py">a GitHub Actions script</a>. The logic: <a href="app.js">app.js</a> · The data: <a href="data.js">data.js</a></sub></p>
 
 <a name="tech-stack"></a>
 <p align="center"><a href="#run-locally"><img src="docs/readme/stack-en.svg" width="100%" alt="Tech stack"></a></p>
