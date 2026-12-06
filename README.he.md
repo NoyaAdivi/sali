@@ -27,7 +27,7 @@
 
 <table align="center" dir="rtl">
   <tr>
-    <td align="center" width="25%"><a href="app.js"><b>⚖️ השוואת סל</b></a><br><sub>45 סניפים, 5 רשתות</sub></td>
+    <td align="center" width="25%"><a href="app.js"><b>⚖️ השוואת סל</b></a><br><sub>מחירים אמיתיים, מתעדכנים כל בוקר</sub></td>
     <td align="center" width="25%"><a href="app.js"><b>📍 לפי מיקום</b></a><br><sub>טווח של 2 עד 25 ק״מ</sub></td>
     <td align="center" width="25%"><a href="data.js"><b>📉 היסטוריית מחירים</b></a><br><sub>30 ימים לכל מוצר</sub></td>
     <td align="center" width="25%"><a href="app.js"><b>🔔 התראות</b></a><br><sub>מחיר יעד לכל מוצר</sub></td>
@@ -96,7 +96,7 @@
       <ul>
         <li><a href="noya-kit.js"><b>כפתור נגישות שאפשר להזיז</b></a></li>
         <li><b>מצב כהה</b>, עברית ואנגלית</li>
-        <li>עיצוב <a href="styles.css"><b>Nestly</b></a></li>
+        <li><a href="market.css"><b>עיצוב שוק פסטלי</b></a> משלו: סוכך, תוויות מחיר על חוט, קבלה מודפסת ועגלה שמתמלאת</li>
         <li><a href="faq.js"><b>שאלות נפוצות עם חיפוש</b></a></li>
       </ul>
     </td>
@@ -182,7 +182,7 @@ sali/
 <details dir="rtl">
 <summary><b>🙏 קרדיטים</b></summary>
 
-[Leaflet](https://leafletjs.com) (BSD 2) · מפות © [OpenStreetMap](https://www.openstreetmap.org/copyright) · גופנים [Rubik](https://fonts.google.com/specimen/Rubik) ו־[Fredoka](https://fonts.google.com/specimen/Fredoka) (SIL OFL) · העיצוב מבוסס על [Nestly](https://github.com/NoyaAdivi/nestly)
+[Leaflet](https://leafletjs.com) (BSD 2) · מפות © [OpenStreetMap](https://www.openstreetmap.org/copyright) · גופנים [Secular One](https://fonts.google.com/specimen/Secular+One), [Rubik](https://fonts.google.com/specimen/Rubik) ו־[Varela Round](https://fonts.google.com/specimen/Varela+Round) (SIL OFL) · מבנה האפליקציה מ־[Nestly](https://github.com/NoyaAdivi/nestly)
 </details>
 
 <div dir="rtl">
