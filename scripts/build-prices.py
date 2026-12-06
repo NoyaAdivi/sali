@@ -123,8 +123,18 @@ def fields(el):
     return {local(c.tag): (c.text or "").strip() for c in el}
 
 
+# official settlement codes (CBS) that some chains write instead of the city name
+CITY_CODES = {"5000": "תל אביב", "3000": "ירושלים", "4000": "חיפה", "8300": "ראשון לציון", "7900": "פתח תקווה",
+              "70": "אשדוד", "7400": "נתניה", "9000": "באר שבע", "6100": "בני ברק", "6600": "חולון", "8600": "רמת גן",
+              "8400": "רחובות", "6200": "בת ים", "6400": "הרצליה", "6900": "כפר סבא", "1200": "מודיעין",
+              "8700": "רעננה", "6300": "גבעתיים"}
+
+
 def norm_city(s):
-    s = re.sub(r"[\"'׳״\-–.,()]", " ", s or "")
+    s = (s or "").strip()
+    if s.lstrip("0").isdigit():
+        return CITY_CODES.get(s.lstrip("0"))
+    s = re.sub(r"[\"'׳״\-–.,()]", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
     key = s.replace(" ", "")
     for alias, real in CITY_ALIASES.items():
@@ -133,6 +143,19 @@ def norm_city(s):
     for city in CITIES:
         if s == city or key == city.replace(" ", "") or s.startswith(city + " "):
             return city
+    return None
+
+
+def city_in_text(text):
+    """Some files leave City empty and put the city inside the address or the branch name."""
+    t = re.sub(r"[\"'׳״\-–.,()]", " ", text or "")
+    t = " " + re.sub(r"\s+", " ", t) + " "
+    for city in sorted(CITIES, key=len, reverse=True):
+        if f" {city} " in t:
+            return city
+    for alias, real in CITY_ALIASES.items():
+        if real and f" {alias} " in t:
+            return real
     return None
 
 
@@ -223,7 +246,8 @@ def parse_stores(raw):
         sid = f.get("storeid")
         if not sid or not sid.isdigit():
             continue
-        out.append({"id": int(sid), "name": f.get("storename", ""), "address": f.get("address", ""), "city": f.get("city", "")})
+        out.append({"id": int(sid), "name": f.get("storename", ""), "address": f.get("address", "") or f.get("storeaddress", ""),
+                    "city": f.get("city", "") or f.get("cityname", "") or f.get("storecity", "")})
     return out
 
 
@@ -308,8 +332,9 @@ def main():
             log(f"  skipped, stores file failed: {e}")
             continue
         picked, per_city = [], {}
+        log("  sample: " + " | ".join(f"{s['city']!r} / {s['address']!r}" for s in all_stores[:4]))
         for s in all_stores:
-            city = norm_city(s["city"])
+            city = norm_city(s["city"]) or city_in_text(s["address"]) or city_in_text(s["name"])
             if city and per_city.get(city, 0) < STORES_PER_CITY:
                 per_city[city] = per_city.get(city, 0) + 1
                 picked.append((s, city))
