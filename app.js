@@ -50,10 +50,12 @@
   /* ---------- home ---------- */
   const home = {
     body() {
-      const { L, esc, money } = K(), rows = list.length ? compare() : [], best = rows[0], worst = rows[rows.length - 1];
+      const { L, esc, money } = K(), rows = list.length ? compare() : [], best = rows[0];
+      // compare against the priciest store that sells the same items, so the saving is fair and never negative
+      const same = best ? rows.filter(r => r.missing.length === best.missing.length) : [], worst = same.reduce((m, r) => (!m || r.total > m.total ? r : m), null);
       const drops = D().drops.map(d => ({ ...d, p: prod(d.code) })).filter(d => d.p).slice(0, 6);
       const alerts = Object.keys(watch).filter(c => watch[c] && minPrice(c) <= watch[c]).length;
-      const save$ = best && worst ? worst.total - best.total : 0, pct = best && worst && worst.total ? Math.round(save$ / worst.total * 100) : 0;
+      const save$ = best && worst ? Math.max(0, worst.total - best.total) : 0, pct = best && worst && worst.total ? Math.round(save$ / worst.total * 100) : 0;
       return `<section class="hello"><p class="date">${new Date().toLocaleDateString(K().LOC(), { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         <h1>${L('איפה הסל הכי זול?', 'Where is my basket cheapest?')} <span class="wave">🛒</span></h1><p class="sub">${L('בונים רשימה פעם אחת, משווים בכל הסופרים', 'Build a list once, compare every supermarket')}</p><img src="logo.svg" alt="" class="hello-art" width="96" height="96"></section>
       <div class="stats"><button class="stat ring-card" data-go="compare" aria-label="${L(`חיסכון של ${pct} אחוז`, `${pct} percent saved`)}"><div class="ring" style="--p:${pct}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bgc" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><b>${pct}%</b></div><span class="l">${best ? L(`חוסכים ${money(save$)} בסופר הכי זול`, `Save ${money(save$)} at the cheapest store`) : L('מוסיפים מוצרים ורואים כמה חוסכים', 'Add products to see your savings')}</span></button>

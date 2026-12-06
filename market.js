@@ -33,12 +33,13 @@
     clearInterval(dropTimer);
     dropTimer = setInterval(() => {
       if (!document.body.contains(s) || document.hidden) return;
-      const cart = s.querySelector('.mk-cart'), r = cart.getBoundingClientRect(), base = s.getBoundingClientRect();
+      // the product is placed inside the cart, so it moves with it and lands in the basket
+      const cart = s.querySelector('.mk-cart');
       const d = document.createElement('span');
       d.className = 'mk-drop';
       d.textContent = ITEMS[Math.floor(Math.random() * ITEMS.length)];
-      d.style.left = (r.left - base.left + r.width * (0.35 + Math.random() * 0.3)) + 'px';
-      s.appendChild(d);
+      d.style.left = (30 + Math.random() * 30) + '%';
+      cart.appendChild(d);
       setTimeout(() => d.remove(), 2500);
     }, 1400);
   }

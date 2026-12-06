@@ -66,8 +66,8 @@ html[data-theme="dark"] .topbar{ box-shadow:0 10px 24px -14px rgba(0,0,0,.6)!imp
 html[dir="ltr"] .mk-cart{ animation-name:mk-roll-ltr }
 @keyframes mk-roll-ltr{ 0%{ transform:translateX(0) } 45%,55%{ transform:translateX(calc(var(--mk-w,300px) - 90px)) } 100%{ transform:translateX(0) } }
 @keyframes mk-spin{ to{ transform:rotate(-360deg) } }
-.mk-drop{ position:absolute; top:-6px; font-size:1.35rem; animation:mk-fall 2.4s cubic-bezier(.5,0,.75,0) forwards }
-@keyframes mk-fall{ 0%{ transform:translateY(-30px) rotate(0); opacity:0 } 15%{ opacity:1 } 80%{ transform:translateY(38px) rotate(200deg); opacity:1 } 100%{ transform:translateY(46px) rotate(220deg) scale(.6); opacity:0 } }
+.mk-drop{ position:absolute; top:-34px; font-size:1.25rem; line-height:1; animation:mk-fall 2.2s cubic-bezier(.5,0,.75,0) forwards }
+@keyframes mk-fall{ 0%{ transform:translateY(-20px) rotate(0); opacity:0 } 15%{ opacity:1 } 75%{ transform:translateY(46px) rotate(160deg); opacity:1 } 100%{ transform:translateY(48px) rotate(170deg) scale(.7); opacity:0 } }
 
 /* ---------- stat cards: price tags on a string ---------- */
 .stats{ gap:14px!important }
