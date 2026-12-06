@@ -46,13 +46,6 @@ html[data-theme="dark"]{ --nav-bg:#2e1c15; --nav-ink:#f3fbe6; --nav-muted:#d1b3a
           mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,radial-gradient(circle at 50% 0,#000 9.5px,#0000 10.5px) bottom/22px 10px repeat-x }
 .brand-txt b{ font-family:var(--mk-display)!important }
 .tnav.on,.tab.on{ border:2px dashed color-mix(in srgb,var(--mk-pista-d) 50%,transparent)!important }
-@media (min-width:880px){
-  .topbar{ border-inline-end:0!important;
-    -webkit-mask:linear-gradient(#000 0 0) right/calc(100% - 10px) 100% no-repeat,radial-gradient(circle at 100% 50%,#000 9.5px,#0000 10.5px) left/10px 22px repeat-y;
-            mask:linear-gradient(#000 0 0) right/calc(100% - 10px) 100% no-repeat,radial-gradient(circle at 100% 50%,#000 9.5px,#0000 10.5px) left/10px 22px repeat-y }
-  [dir=ltr] .topbar{ -webkit-mask:linear-gradient(#000 0 0) left/calc(100% - 10px) 100% no-repeat,radial-gradient(circle at 0 50%,#000 9.5px,#0000 10.5px) right/10px 22px repeat-y;
-            mask:linear-gradient(#000 0 0) left/calc(100% - 10px) 100% no-repeat,radial-gradient(circle at 0 50%,#000 9.5px,#0000 10.5px) right/10px 22px repeat-y }
-}
 
 /* ---------- hero ---------- */
 .hello{ position:relative; overflow:visible }
