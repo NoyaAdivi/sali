@@ -160,6 +160,8 @@ html[dir="ltr"] .item s::after{ transform-origin:left }
 .badge{ background:var(--mk-rose-d)!important; color:#fff!important }
 .fab{ background:var(--mk-pista)!important; color:var(--mk-ink)!important; border:2px solid color-mix(in srgb,var(--mk-pista-d) 45%,transparent)!important; box-shadow:0 5px 0 color-mix(in srgb,var(--mk-pista-d) 45%,transparent), 0 16px 26px -12px rgba(44,58,18,.5)!important }
 .fab span{ display:inline-block; transition:transform .5s var(--mk-spring) }
+/* the shared shell tilts menu icons and spins the + on hover: keep them still here */
+.tab:hover .ico, .tab:hover:not(.on) .ico, .fab:hover span{ transform:none!important }
 
 
 /* the product that flies into the cart when added */
