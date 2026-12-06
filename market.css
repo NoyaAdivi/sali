@@ -1,6 +1,6 @@
 /* =====================================================================
    Sali · "Pastel market" design
-   A neighborhood market in soft pastels: an awning over the top bar,
+   A neighborhood market in soft pastels: the menu is a shop awning,
    price tags that swing, a receipt that prints the comparison,
    products that fly into the cart. Loaded after styles.css and app.css.
    Everything moving stops when the device asks for reduced motion.
@@ -38,13 +38,21 @@ html[data-theme="dark"] body{ background:linear-gradient(180deg,#141c0d 0%,#121a
 /* ---------- type ---------- */
 h1,h2,h3,.brand-txt b,.big-n,.stat .n,.ring b{ font-family:var(--mk-display)!important; letter-spacing:.2px }
 
-/* ---------- top bar: a shop awning ---------- */
-.topbar{ background:var(--mk-peach)!important; border-color:transparent!important; box-shadow:0 10px 24px -18px rgba(200,96,63,.55)!important }
-.topbar::after{ content:""; position:absolute; inset-inline:0; bottom:-13px; height:14px; pointer-events:none;
-  background:radial-gradient(circle at 14px 0,var(--mk-peach) 13px,transparent 14px) 0 0/28px 14px repeat-x }
-html[data-theme="dark"] .topbar{ box-shadow:0 10px 24px -14px rgba(0,0,0,.6)!important }
-.topbar .brand .logo-wrap, .topbar .brand img{ transition:transform .5s var(--mk-spring) }
-.topbar .brand:hover img{ transform:scale(1.05) }
+/* ---------- the menu: a shop awning that stays put ---------- */
+:root{ --nav-bg:#ffe3d6; --nav-ink:#2c3a12; --nav-muted:#7a5a48; --nav-line:#f3c9b6; --nav-on:#d9efbf; --nav-on-ink:#2c3a12; --nav-hover:#ffd5c4; --nav-font:"Rubik",system-ui,sans-serif }
+html[data-theme="dark"]{ --nav-bg:#2e1c15; --nav-ink:#f3fbe6; --nav-muted:#d1b3a3; --nav-line:#4a2d22; --nav-on:#2a3d1a; --nav-on-ink:#e6f7cf; --nav-hover:#3a241b }
+.topbar{ border-bottom:0!important;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,radial-gradient(circle at 50% 0,#000 9.5px,#0000 10.5px) bottom/22px 10px repeat-x;
+          mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,radial-gradient(circle at 50% 0,#000 9.5px,#0000 10.5px) bottom/22px 10px repeat-x }
+.brand-txt b{ font-family:var(--mk-display)!important }
+.tnav.on,.tab.on{ border:2px dashed color-mix(in srgb,var(--mk-pista-d) 50%,transparent)!important }
+@media (min-width:880px){
+  .topbar{ border-inline-end:0!important;
+    -webkit-mask:linear-gradient(#000 0 0) right/calc(100% - 10px) 100% no-repeat,radial-gradient(circle at 100% 50%,#000 9.5px,#0000 10.5px) left/10px 22px repeat-y;
+            mask:linear-gradient(#000 0 0) right/calc(100% - 10px) 100% no-repeat,radial-gradient(circle at 100% 50%,#000 9.5px,#0000 10.5px) left/10px 22px repeat-y }
+  [dir=ltr] .topbar{ -webkit-mask:linear-gradient(#000 0 0) left/calc(100% - 10px) 100% no-repeat,radial-gradient(circle at 0 50%,#000 9.5px,#0000 10.5px) right/10px 22px repeat-y;
+            mask:linear-gradient(#000 0 0) left/calc(100% - 10px) 100% no-repeat,radial-gradient(circle at 0 50%,#000 9.5px,#0000 10.5px) right/10px 22px repeat-y }
+}
 
 /* ---------- hero ---------- */
 .hello{ position:relative; overflow:visible }
@@ -152,7 +160,6 @@ html[dir="ltr"] .item s::after{ transform-origin:left }
 /* ---------- bottom bar: a basket ---------- */
 .tabbar{ background:color-mix(in srgb,var(--mk-paper) 88%,transparent)!important; border:2px solid color-mix(in srgb,var(--mk-shelf-d) 50%,transparent)!important;
   box-shadow:0 5px 0 var(--mk-shelf), 0 18px 34px -16px rgba(44,58,18,.45)!important; border-radius:26px!important }
-.tab-pill{ background:var(--mk-peach)!important; box-shadow:0 3px 0 color-mix(in srgb,var(--mk-peach-d) 35%,transparent)!important; transition:transform .3s ease, width .3s ease, opacity .3s!important }
 .tab .ico{ display:inline-block; transition:transform .45s var(--mk-spring) }
 
 .tab.mk-hop .ico{ animation:mk-hop .45s ease }

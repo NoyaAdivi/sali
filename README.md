@@ -96,7 +96,8 @@
       <ul>
         <li><a href="noya-kit.js"><b>A draggable accessibility button</b></a></li>
         <li><b>Dark mode</b>, Hebrew and English</li>
-        <li>Its own <a href="market.css"><b>pastel market design</b></a>: an awning, price tags on strings, a printed receipt and a cart that fills up</li>
+        <li>Its own <a href="market.css"><b>pastel market design</b></a>: a menu like a shop awning, price tags on strings, a printed receipt and a cart that fills up</li>
+        <li>A <b>fixed menu</b> that stays in the same place on every page, with one settings button for language, dark mode and help</li>
         <li><a href="faq.js"><b>A searchable FAQ</b></a></li>
       </ul>
     </td>
@@ -164,7 +165,9 @@ sali/
 ├── index.html            App shell
 ├── app.js                List, compare, map, alerts
 ├── data.js               Chains, branches, products and prices
-├── styles.css            Nestly design, animations, dark mode
+├── styles.css            Shared layout, fixed menu, dark mode
+├── market.css            The site's own design
+├── market.js             The motion of that design
 ├── app.css               Components of this site
 ├── core.js               Navigation, sheets, language, toasts
 ├── noya-kit.js           Draggable accessibility button + dark mode
