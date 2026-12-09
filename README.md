@@ -13,10 +13,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NoyaAdivi/sali/deployments"><img src="https://img.shields.io/badge/GitHub_Pages-live-DCF5EC?labelColor=22745A&logo=githubpages&logoColor=white" alt="GitHub Pages"></a>
-  <a href="https://github.com/NoyaAdivi/sali/commits/main"><img src="https://img.shields.io/github/last-commit/NoyaAdivi/sali?color=D4EBFB&labelColor=1B2D5C" alt="Last commit"></a>
-  <a href="https://github.com/NoyaAdivi/sali/search?l=javascript"><img src="https://img.shields.io/github/languages/top/NoyaAdivi/sali?color=EFEBFD&labelColor=5A4FC0" alt="Top language"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-FDE8EC?labelColor=B2465E" alt="MIT"></a>
+  <a href="https://github.com/NoyaAdivi/sali/deployments"><img src="https://img.shields.io/badge/GitHub_Pages-live-DCF5EC?labelColor=4E7A1E&logo=githubpages&logoColor=white" alt="GitHub Pages"></a>
+  <a href="https://github.com/NoyaAdivi/sali/commits/main"><img src="https://img.shields.io/github/last-commit/NoyaAdivi/sali?color=E4F3CC&labelColor=4E7A1E" alt="Last commit"></a>
+  <a href="https://github.com/NoyaAdivi/sali/search?l=javascript"><img src="https://img.shields.io/github/languages/top/NoyaAdivi/sali?color=E4F3CC&labelColor=4E7A1E" alt="Top language"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-FDE8EC?labelColor=4E7A1E" alt="MIT"></a>
 </p>
 
 <h3 align="center">Where is my basket cheapest 🛒</h3>
@@ -96,7 +96,7 @@
       <ul>
         <li><a href="noya-kit.js"><b>A draggable accessibility button</b></a> in the site's own soft pastels</li>
         <li><b>Dark mode</b>, Hebrew and English</li>
-        <li>Its own <a href="market.css"><b>pastel market design</b></a>: a menu like a shop awning, price tags on strings, a printed receipt and a cart that fills up</li>
+        <li>Its own <a href="market.css"><b>pastel market design</b></a>: a menu like a shop awning, price tags on strings, a printed receipt and a cart that fills up. The home page is a shop shelf: the stats drop onto a shelf and lift a little when you point at them.</li>
         <li>A <b>fixed menu</b> that stays in the same place on every page, with plain buttons for language, dark mode, help and FAQ</li>
         <li><a href="faq.js"><b>A searchable FAQ</b></a></li>
       </ul>
@@ -122,12 +122,12 @@ flowchart LR
   N2 --> N3
   N3 --> N4
   N4 --> N5
-  style N0 fill:#D4EBFB,stroke:#3A8FD0,color:#1B2D5C
-  style N1 fill:#EFEBFD,stroke:#6F63D0,color:#1B2D5C
-  style N2 fill:#DCF5EC,stroke:#2F8F6F,color:#1B2D5C
-  style N3 fill:#D4EBFB,stroke:#3A8FD0,color:#1B2D5C
-  style N4 fill:#EFEBFD,stroke:#6F63D0,color:#1B2D5C
-  style N5 fill:#DCF5EC,stroke:#2F8F6F,color:#1B2D5C
+  style N0 fill:#E4F3CC,stroke:#4E7A1E,color:#4E7A1E
+  style N1 fill:#EFEBFD,stroke:#6F63D0,color:#4E7A1E
+  style N2 fill:#DCF5EC,stroke:#2F8F6F,color:#4E7A1E
+  style N3 fill:#E4F3CC,stroke:#4E7A1E,color:#4E7A1E
+  style N4 fill:#EFEBFD,stroke:#6F63D0,color:#4E7A1E
+  style N5 fill:#DCF5EC,stroke:#2F8F6F,color:#4E7A1E
 ```
 
 <div>

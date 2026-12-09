@@ -207,3 +207,30 @@ html[data-theme="dark"] body .nk-tab{background:#D9F1B5!important;color:#3A3345!
 html:not([data-theme="dark"]) .nb-links a.on{color:rgb(79,119,35)!important}
 html:not([data-theme="dark"]) #dyn section.hello p.date{color:rgb(134,101,0)!important}
 html:not([data-theme="dark"]) span.t-txt span.meta span.pill.mint{color:rgb(152,62,89)!important}
+
+/* ===== Sali signature: products on a shelf ===== */
+body .hello.t-hello,body .hello{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important;grid-template-areas:"s d" "s h" "s p"!important}
+body .stats{grid-template-columns:repeat(3,1fr)!important;position:relative;padding-bottom:18px;gap:16px!important}
+body .stats::after{content:"";position:absolute;inset:auto 2% 0 2%;height:12px;border-radius:12px;background:#F6E4B8;box-shadow:0 8px 18px -10px rgba(120,90,30,.35)}
+html[data-theme="dark"] body .stats::after{background:#4A3F22}
+body .stats > .stat{grid-row:auto!important;grid-column:auto!important;border-radius:26px 26px 12px 12px!important;transition:translate .3s}
+body .stats > .stat:hover{translate:0 -6px}
+body .card{border-radius:28px 10px 28px 10px!important}
+#faq .na-item{border-radius:22px 8px 22px 8px!important}
+@media (prefers-reduced-motion:no-preference){
+ body .stats > .stat{animation:sl-drop .6s cubic-bezier(.3,1.6,.5,1) both}
+ body .stats > .stat:nth-child(2){animation-delay:.1s} body .stats > .stat:nth-child(3){animation-delay:.2s}
+ @keyframes sl-drop{from{translate:0 -26px;opacity:0}to{translate:0 0;opacity:1}}
+}
+html.nk-still body .stats > .stat{animation:none!important}
+
+@media (max-width:640px){
+ body .stats{grid-template-columns:1fr 1fr!important}
+ body .stats > .ring-card{grid-column:1/-1!important}
+}
+@media (max-width:720px){
+ body .hello.t-hello,body .hello{grid-template-columns:1fr!important;grid-template-areas:"d" "h" "p" "s"!important;max-width:none}
+}
+/* polish 2 */
+html:not([data-theme="dark"]) .na-eye,html:not([data-theme="dark"]) .na-tag{color:#43701A!important}
+.to-top,.na-top{background:#E4F3CC!important;color:#4E7A1E!important;border-color:transparent!important}
