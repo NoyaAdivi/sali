@@ -94,7 +94,7 @@
     <td valign="top" width="33%">
       <p><b>♿ Accessible and pastel</b></p>
       <ul>
-        <li><a href="noya-kit.js"><b>A draggable accessibility button</b></a></li>
+        <li><a href="noya-kit.js"><b>A draggable accessibility button</b></a> in the site's own soft pastels</li>
         <li><b>Dark mode</b>, Hebrew and English</li>
         <li>Its own <a href="market.css"><b>pastel market design</b></a>: a menu like a shop awning, price tags on strings, a printed receipt and a cart that fills up</li>
         <li>A <b>fixed menu</b> that stays in the same place on every page, with plain buttons for language, dark mode, help and FAQ</li>

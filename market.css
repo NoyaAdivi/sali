@@ -197,3 +197,7 @@ body,button,input,select,textarea{ font-family:"Rubik",system-ui,sans-serif }
 h1,h2,h3,.brand-txt b,.stat .n,.big-n,.ring b,.t-scene text,.o-hand,.m-hand,.pill{ font-family:"Varela Round","Rubik",system-ui,sans-serif!important; font-weight:400!important; letter-spacing:0!important }
 .stat .n,.big-n,.ring b{ font-variant-numeric:tabular-nums }
 :root{ --mk-display:"Varela Round","Rubik",system-ui,sans-serif; --mk-mono:"Rubik",system-ui,sans-serif }
+
+/* accessibility button: soft pastel in this site's own colors */
+.nk-tab{background:linear-gradient(135deg,#D9F1B5,#FFCBD5)!important;color:#3A3345!important;border-color:#fff!important;box-shadow:0 10px 24px rgba(58,51,69,.16)!important}
+html[data-theme="dark"] body .nk-tab{background:linear-gradient(135deg,#D9F1B5,#FFCBD5)!important;color:#3A3345!important;border-color:rgba(255,255,255,.55)!important;filter:brightness(.9)}
