@@ -199,5 +199,11 @@ h1,h2,h3,.brand-txt b,.stat .n,.big-n,.ring b,.t-scene text,.o-hand,.m-hand,.pil
 :root{ --mk-display:"Varela Round","Rubik",system-ui,sans-serif; --mk-mono:"Rubik",system-ui,sans-serif }
 
 /* accessibility button: soft pastel in this site's own colors */
-.nk-tab{background:linear-gradient(135deg,#D9F1B5,#FFCBD5)!important;color:#3A3345!important;border-color:#fff!important;box-shadow:0 10px 24px rgba(58,51,69,.16)!important}
-html[data-theme="dark"] body .nk-tab{background:linear-gradient(135deg,#D9F1B5,#FFCBD5)!important;color:#3A3345!important;border-color:rgba(255,255,255,.55)!important;filter:brightness(.9)}
+.nk-tab{background:#D9F1B5!important;color:#3A3345!important;border-color:#fff!important;box-shadow:0 10px 24px rgba(58,51,69,.16)!important}
+html[data-theme="dark"] body .nk-tab{background:#D9F1B5!important;color:#3A3345!important;border-color:rgba(255,255,255,.55)!important;filter:brightness(.9)}
+
+/* polish: soft single-color buttons and readable text */
+.na-chip[aria-pressed=true]{background:#D9F1B5!important;color:#3A3345!important;border-color:transparent!important;box-shadow:0 6px 16px rgba(58,51,69,.12)!important}
+html:not([data-theme="dark"]) .nb-links a.on{color:rgb(79,119,35)!important}
+html:not([data-theme="dark"]) #dyn section.hello p.date{color:rgb(134,101,0)!important}
+html:not([data-theme="dark"]) span.t-txt span.meta span.pill.mint{color:rgb(152,62,89)!important}
