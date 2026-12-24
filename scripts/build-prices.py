@@ -10,7 +10,9 @@ What it does:
   5. Write data.js in exactly the shape the site already reads (window.SALI = {...}).
 
 If a chain fails (site down, blocked, changed format) the others still work.
-If fewer than MIN_CHAINS chains work, the old data.js is kept untouched.
+A chain that fails is tried again a few minutes later, because the public price portal drops out now and then.
+If fewer than MIN_CHAINS chains work even then, the old data.js is kept untouched, and the run only counts
+as failed when that data is older than MAX_AGE_DAYS.
 """
 import gzip
 import http.cookiejar
@@ -34,6 +36,9 @@ GEO_CACHE = ROOT / "scripts" / "geo-cache.json"
 STORES_PER_CITY = 2
 PER_CATEGORY = 10
 MIN_CHAINS = 2
+RETRY_WAITS = [180, 420, 600]  # seconds to wait before each new try of the chains that failed
+RETRY_UNTIL = 35 * 60  # no new tries after this long, the job itself stops at 60 minutes
+MAX_AGE_DAYS = 3
 HISTORY_DAYS = 30
 UA = "Sali price comparison (github.com/NoyaAdivi/sali)"
 
@@ -325,6 +330,14 @@ def load_previous():
         return None
 
 
+def data_age_days():
+    try:
+        made = datetime.fromisoformat(load_previous()["meta"]["generatedAt"].replace("Z", "+00:00"))
+        return (datetime.now(timezone.utc) - made).total_seconds() / 86400
+    except (TypeError, KeyError, ValueError):
+        return None
+
+
 def category(name):
     clean = re.sub(r"[^\w'׳\s]", " ", name)
     tokens = clean.split()
@@ -345,16 +358,16 @@ def main():
     today = date.today().isoformat()
     geo = load_geo()
     budget = [250]  # new addresses to geocode per run
-    stores_out, store_prices, chains_ok = [], {}, []
+    stores_out, store_prices = [], {}
 
-    for ch in CHAINS:
+    def load_chain(ch):
         src = Shufersal(ch) if ch["source"] == "shufersal" else Cerberus(ch)
         log(f"== {ch['name']}")
         try:
             all_stores = src.stores()
         except Exception as e:  # noqa: BLE001
             log(f"  skipped, stores file failed: {e}")
-            continue
+            return False
         picked, per_city = [], {}
         log("  sample: " + " | ".join(f"{s['city']!r} / {s['address']!r}" for s in all_stores[:4]))
         for s in all_stores:
@@ -379,11 +392,25 @@ def main():
             store_prices[key] = prices
             got += 1
         log(f"  {got} stores with prices")
-        if got:
-            chains_ok.append(ch)
+        return got > 0
+
+    started = time.monotonic()
+    todo = [ch for ch in CHAINS if not load_chain(ch)]
+    for wait in RETRY_WAITS:
+        if not todo or time.monotonic() - started + wait > RETRY_UNTIL:
+            break
+        log(f"{len(todo)} chains failed, trying them again in {wait // 60} minutes")
+        time.sleep(wait)
+        todo = [ch for ch in todo if not load_chain(ch)]
+    chains_ok = [ch for ch in CHAINS if ch not in todo]
 
     if len(chains_ok) < MIN_CHAINS:
-        sys.exit(f"only {len(chains_ok)} chains worked, keeping the old data.js")
+        msg = f"only {len(chains_ok)} chains worked, keeping the old data.js"
+        age = data_age_days()
+        if age is None or age > MAX_AGE_DAYS:
+            sys.exit(msg)
+        log(f"::warning::{msg} ({age:.1f} days old)")
+        return
 
     # ---- choose products: sold by the most chains, ~PER_CATEGORY per category
     info, chains_of, stores_of = {}, {}, {}
