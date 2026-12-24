@@ -11,6 +11,7 @@ What it does:
 
 If a chain fails (site down, blocked, changed format) the others still work.
 A chain that fails is tried again a few minutes later, because the public price portal drops out now and then.
+A chain that did not publish its stores file today uses the branches from the last time it did.
 If fewer than MIN_CHAINS chains work even then, the old data.js is kept untouched, and the run only counts
 as failed when that data is older than MAX_AGE_DAYS.
 """
@@ -39,6 +40,7 @@ MIN_CHAINS = 2
 RETRY_WAITS = [180, 420, 600]  # seconds to wait before each new try of the chains that failed
 RETRY_UNTIL = 35 * 60  # no new tries after this long, the job itself stops at 60 minutes
 MAX_AGE_DAYS = 3
+KNOWN_STORES = "_stores"  # key in geo-cache.json
 HISTORY_DAYS = 30
 UA = "Sali price comparison (github.com/NoyaAdivi/sali)"
 
@@ -167,6 +169,10 @@ def city_in_text(text):
 
 
 # ---------------------------------------------------------------- sources
+class NoStoresFile(RuntimeError):
+    """The portal answers, but the chain has no stores file there right now."""
+
+
 class Shufersal:
     BASE = "https://prices.shufersal.co.il/FileObject/UpdateCategory"
 
@@ -180,7 +186,7 @@ class Shufersal:
     def stores(self):
         links = self._links(5)
         if not links:
-            raise RuntimeError("no stores file")
+            raise NoStoresFile("no stores file")
         return parse_stores(get_url(links[0]))
 
     def price_full(self, store_id):
@@ -238,7 +244,12 @@ class Cerberus:
         return self._get("/file/d/" + urllib.parse.quote(names[0]))
 
     def stores(self):
-        return parse_stores(self._latest(r"^Stores" + self.chain["id"]))
+        if self.files is None:
+            self._login()
+        pattern = r"^Stores" + self.chain["id"]
+        if not any(re.match(pattern, f, re.I) for f in self.files):
+            raise NoStoresFile("no stores file")
+        return parse_stores(self._latest(pattern))
 
     def price_full(self, store_id):
         """File names differ between chains: PriceFull<chain>-<store>-<date>, sometimes with a sub-chain
@@ -357,6 +368,7 @@ def category(name):
 def main():
     today = date.today().isoformat()
     geo = load_geo()
+    known = geo.setdefault(KNOWN_STORES, {})  # chain id -> its branches, kept next to the addresses
     budget = [250]  # new addresses to geocode per run
     stores_out, store_prices = [], {}
 
@@ -365,6 +377,9 @@ def main():
         log(f"== {ch['name']}")
         try:
             all_stores = src.stores()
+        except NoStoresFile:
+            all_stores = known.get(ch["id"], [])
+            log(f"  no stores file today, using {len(all_stores)} branches from last time")
         except Exception as e:  # noqa: BLE001
             log(f"  skipped, stores file failed: {e}")
             return False
@@ -376,6 +391,8 @@ def main():
                 per_city[city] = per_city.get(city, 0) + 1
                 picked.append((s, city))
         log(f"  {len(all_stores)} stores, {len(picked)} picked in {len(per_city)} cities")
+        if picked:
+            known[ch["id"]] = [{"id": s["id"], "name": s["name"], "address": s["address"], "city": city} for s, city in picked]
         got = 0
         for s, city in picked:
             try:
