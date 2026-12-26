@@ -25,6 +25,9 @@
   Sali compares <b>a whole shopping basket</b> between supermarkets, not just one product.<br>Build a list, pick <b>a range from your location or a city</b>, and see which branch is cheapest, on a map.<br>With <b>price history</b> and an alert when a product you buy drops to your target.
 </p>
 
+<!-- new -->
+<p align="center"><a href="https://noyaadivi.github.io/sali/"><b>✨ New:</b></a> 🛒 Shopping mode by aisle · 💸 Price gaps between chains · 🔄 Cheaper swaps</p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><a href="app.js"><b>⚖️ Basket compare</b></a><br><sub>real prices, updated every morning</sub></td>

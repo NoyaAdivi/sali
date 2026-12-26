@@ -134,7 +134,8 @@ html[dir="ltr"] .item s::after{ transform-origin:left }
 .rank .medal{ font-size:1.5rem!important }
 .rank > .item:first-child .medal{ animation:mk-medal 2.4s ease-in-out infinite }
 @keyframes mk-medal{ 0%,100%{ transform:rotate(0) scale(1) } 50%{ transform:rotate(-14deg) scale(1.2) } }
-.tbar i{ background:linear-gradient(90deg,var(--mk-pista-d),var(--mk-peach-d))!important }
+.tbar i{ background:#F9CDB6!important } .rank > .item:first-child .tbar i{ background:#A9D67C!important }
+html[data-theme="dark"] .tbar i{ background:#8a5a45!important } html[data-theme="dark"] .rank > .item:first-child .tbar i{ background:#6f9a45!important }
 
 /* ---------- buttons and chips: stickers you can press ---------- */
 .btn{ border-radius:16px!important; transition:transform .25s var(--mk-spring), box-shadow .2s!important }
@@ -234,3 +235,20 @@ html.nk-still body .stats > .stat{animation:none!important}
 /* polish 2 */
 html:not([data-theme="dark"]) .na-eye,html:not([data-theme="dark"]) .na-tag{color:#43701A!important}
 .to-top,.na-top{background:#E4F3CC!important;color:#4E7A1E!important;border-color:transparent!important}
+
+/* ---------- grouped branches, price gaps and the shopping screen ---------- */
+.rank > .item{ flex-wrap:wrap } .rank > .item > .i-main{ flex:1 0 100% }
+.more-b{ margin-inline-start:44px; min-height:32px; font-size:.88rem; font-weight:600; color:var(--mk-pista-d) } .more-l{ display:flex; flex-wrap:wrap; gap:6px; padding:4px 44px 8px; width:100% } .more-l .chip{ font-size:.85rem; min-height:36px; padding:4px 12px; animation:popIn .3s ease both }
+.gap-p{ flex:none; min-width:58px; text-align:center; padding:6px 10px; border-radius:12px; background:#FFE3D3; color:#8F3F1F; font-weight:700; direction:ltr }
+html[data-theme="dark"] .gap-p{ background:#4a2c20; color:#ffc9b0 }
+.shop-top{ position:sticky; top:-20px; z-index:2; background:var(--mk-paper); padding:26px 0 8px; margin-top:-8px } #shop-st{ margin:8px 0 0; text-align:center }
+.shop-track{ position:relative; height:12px; border-radius:12px; background:#FFF0C9 } html[data-theme="dark"] .shop-track{ background:#463c1f }
+.shop-track i{ position:absolute; inset-block:0; inset-inline-start:0; width:calc(var(--p,0) * 100%); border-radius:12px; background:#B5DE8B; transition:width .6s cubic-bezier(.3,1.3,.5,1) }
+.shop-track span{ position:absolute; top:-21px; inset-inline-start:calc(var(--p,0) * (100% - 28px)); font-size:1.5rem; transition:inset-inline-start .6s cubic-bezier(.3,1.3,.5,1) } html[dir=ltr] .shop-track span{ transform:scaleX(-1) }
+.shop-l li{ list-style:none } .shop-i{ display:flex; align-items:center; gap:12px; padding:12px 14px; min-height:54px; border-radius:14px; background:var(--mk-paper); border:1.5px solid var(--line); cursor:pointer; transition:background .25s, opacity .25s }
+.shop-i input{ position:absolute; opacity:0 } .shop-c{ flex:none; width:28px; height:28px; border-radius:10px; border:2.5px solid #A9D67C; display:grid; place-items:center; transition:background .2s, scale .3s cubic-bezier(.3,2,.5,1) }
+.shop-i input:checked ~ .shop-c{ background:#A9D67C; scale:1.12 } .shop-i input:checked ~ .shop-c::after{ content:"✓"; color:#23420c; font-weight:800 }
+.shop-i:has(:checked){ background:color-mix(in srgb,#DDF2C4 55%,var(--mk-paper)) } .shop-i input:checked ~ .grow{ text-decoration:line-through; opacity:.75 } .shop-i:has(:focus-visible){ outline:3px solid var(--mk-pista-d); outline-offset:2px }
+html[data-theme="dark"] .shop-i:has(:checked){ background:#2a3a1c }
+html:not([data-theme="dark"]) button[data-key]{ color:#456c1b!important }
+html:not([data-theme="dark"]) .due-late{ color:#98284a!important }
